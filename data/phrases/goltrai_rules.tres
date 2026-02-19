@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="StrainRules" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/phrases/strain_rules.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+strain_type = 1
+strain_name = "Goltrai"
+required_intervals = PackedInt32Array()
+preferred_notes = PackedStringArray("D4", "E4", "G4", "A4", "B4")
+tempo_range = Vector2(60, 90)
+min_phrase_length = 4
+max_phrase_length = 10
+description = "Sorrow strain - descending melancholic phrases"
