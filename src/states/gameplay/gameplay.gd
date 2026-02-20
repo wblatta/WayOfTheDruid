@@ -7,6 +7,7 @@ var _cursor_target: String = ""
 var _message_timer: float = 0.0
 
 const SideViewScene = preload("res://src/views/side_view/side_view.tscn")
+const DebugSwitcherScene = preload("res://src/ui/debug/debug_scene_switcher.tscn")
 
 # Interaction responses — what Brigid says when she uses a hotspot
 const INTERACT_RESPONSES: Dictionary = {
@@ -66,8 +67,21 @@ func _unhandled_input(event: InputEvent) -> void:
 		var pause_scene = load("res://src/states/pause_menu/pause_menu.tscn")
 		var pause = pause_scene.instantiate()
 		$UILayer.add_child(pause)
+	elif event.is_action_pressed("debug_scene_switcher"):
+		_toggle_debug_switcher()
 	elif event.is_action_pressed("play_note_test"):
 		_play_test_note()
+
+
+func _toggle_debug_switcher() -> void:
+	if not GameManager.debug_mode:
+		return
+	# If already open, the switcher handles closing itself via F2
+	var existing := $UILayer.get_node_or_null("DebugSceneSwitcher")
+	if existing:
+		return
+	var switcher := DebugSwitcherScene.instantiate()
+	$UILayer.add_child(switcher)
 
 
 func _play_test_note() -> void:
