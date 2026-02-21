@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://src/entities/hotspot/hotspot.gd" id="1"]
+
+[sub_resource type="RectangleShape2D" id="shape1"]
+size = Vector2(32, 32)
+
+[node name="Hotspot" type="Area2D"]
+input_pickable = true
+script = ExtResource("1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("shape1")

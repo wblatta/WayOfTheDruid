@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="InstrumentData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/instruments/instrument_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+instrument_id = "fipple_flute"
+display_name = "Fipple Flute"
+description = "A simple tin whistle, Brigid's first instrument. Its bright tone carries well through forest and glen."
+strain_affinity = 0
+note_range = PackedStringArray("C4", "D4", "E4", "F4", "G4", "A4", "B4", "C5")
+waveform = 0
+unlock_condition = "start"
+sample_path = "res://assets/audio/instruments/fipple_flute/"
