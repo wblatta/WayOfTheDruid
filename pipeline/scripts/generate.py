@@ -23,14 +23,14 @@ except ImportError as e:
 
 # Import our pipeline modules
 try:
-    from comfyui_client import ComfyUIClient
+    from a1111_client import A1111Client
     from postprocess import postprocess_background, postprocess_sprite, postprocess_item
     from palette_matcher import match_to_palette
 except ImportError:
     # Try adding scripts dir to path
     scripts_dir = Path(__file__).parent
     sys.path.insert(0, str(scripts_dir))
-    from comfyui_client import ComfyUIClient
+    from a1111_client import A1111Client
     from postprocess import postprocess_background, postprocess_sprite, postprocess_item
     from palette_matcher import match_to_palette
 
@@ -42,16 +42,16 @@ class ArtPipeline:
         self.project_root = config_path.parent.parent
         self.config = self._load_config(config_path)
         self.palette_path = self.project_root / self.config['palette_path']
-        self.comfyui = ComfyUIClient()
-        self.comfyui_available = False
+        self.a1111 = A1111Client()
+        self.a1111_available = False
 
-        # Check ComfyUI availability
-        print("Checking ComfyUI server...")
-        if self.comfyui.is_available():
-            print("✓ ComfyUI server available")
-            self.comfyui_available = True
+        # Check A1111 availability
+        print("Checking Automatic1111 server...")
+        if self.a1111.is_available():
+            print("✓ A1111 server available")
+            self.a1111_available = True
         else:
-            print("⚠ ComfyUI server not available - will use cached/placeholder mode")
+            print("⚠ A1111 server not available - will use cached/placeholder mode")
 
     def _load_config(self, config_path: Path) -> Dict[str, Any]:
         """Load game_assets.yaml configuration."""
@@ -133,13 +133,58 @@ class ArtPipeline:
         prompt = self._build_prompt('character', prompt_data)
         print(f"Prompt: {prompt[:100]}...")
 
-        # Generate with ComfyUI (or use placeholder)
-        if self.comfyui_available:
-            print("⚠ ComfyUI generation not yet implemented (needs workflow JSON)")
-            print("  Creating placeholder...")
-            self._create_placeholder(raw_path, (128, 192), 'character', char_id, state_id)
+        # Generate with A1111 (or use placeholder)
+        if self.a1111_available:
+            print("Generating with A1111...")
+
+            # Set up generation parameters
+            negative_prompt = "blurry, low quality, jpeg artifacts, ugly, duplicate, morbid, mutilated, extra fingers, mutated hands, poorly drawn hands, poorly drawn face, mutation, deformed, bad anatomy, bad proportions, extra limbs, cloned face, disfigured, gross proportions, malformed limbs, missing arms, missing legs, extra arms, extra legs"
+
+            # Check if we have a reference image for character consistency
+            reference_path = self.project_root / f"pipeline/reference_images/{char_id}_base.png"
+
+            if reference_path.exists():
+                # Use ControlNet for consistency with previous pose
+                print(f"  Using reference image: {reference_path.name}")
+                reference_img = Image.open(reference_path)
+                images = self.a1111.controlnet_txt2img(
+                    prompt=prompt,
+                    reference_image=reference_img,
+                    negative_prompt=negative_prompt,
+                    width=128,
+                    height=192,
+                    steps=25,
+                    cfg_scale=7.5,
+                    seed=character.get('reference_seed', -1),
+                    controlnet_weight=0.7
+                )
+            else:
+                # First generation - create reference
+                print(f"  Creating new reference image")
+                images = self.a1111.txt2img(
+                    prompt=prompt,
+                    negative_prompt=negative_prompt,
+                    width=128,
+                    height=192,
+                    steps=25,
+                    cfg_scale=7.5,
+                    seed=character.get('reference_seed', -1)
+                )
+
+                # Save first pose as reference
+                if images and state_id == 'idle_front':
+                    reference_path.parent.mkdir(parents=True, exist_ok=True)
+                    images[0].save(reference_path)
+                    print(f"  ✓ Saved reference: {reference_path.name}")
+
+            if images:
+                images[0].save(raw_path)
+                print("  ✓ Generated")
+            else:
+                print("  ✗ Generation failed, creating placeholder...")
+                self._create_placeholder(raw_path, (128, 192), 'character', char_id, state_id)
         else:
-            print("Creating placeholder (ComfyUI offline)...")
+            print("Creating placeholder (A1111 offline)...")
             self._create_placeholder(raw_path, (128, 192), 'character', char_id, state_id)
 
         # Post-process: remove background + pixelate
@@ -195,12 +240,28 @@ class ArtPipeline:
         print(f"Prompt: {prompt[:100]}...")
 
         # Generate
-        if self.comfyui_available:
-            print("⚠ ComfyUI generation not yet implemented (needs workflow JSON)")
-            print("  Creating placeholder...")
-            self._create_placeholder(raw_path, (1280, 720), 'background', bg_id)
+        if self.a1111_available:
+            print("Generating with A1111...")
+            negative_prompt = "characters, people, animals, text, watermark, signature, blurry, low quality, jpeg artifacts"
+
+            images = self.a1111.txt2img(
+                prompt=prompt,
+                negative_prompt=negative_prompt,
+                width=1280,
+                height=720,
+                steps=30,
+                cfg_scale=7.5,
+                seed=background.get('reference_seed', -1)
+            )
+
+            if images:
+                images[0].save(raw_path)
+                print("  ✓ Generated")
+            else:
+                print("  ✗ Generation failed, creating placeholder...")
+                self._create_placeholder(raw_path, (1280, 720), 'background', bg_id)
         else:
-            print("Creating placeholder (ComfyUI offline)...")
+            print("Creating placeholder (A1111 offline)...")
             self._create_placeholder(raw_path, (1280, 720), 'background', bg_id)
 
         # Post-process: pixelate only
@@ -257,12 +318,28 @@ class ArtPipeline:
 
         # Generate
         size = item.get('size', [64, 64])
-        if self.comfyui_available:
-            print("⚠ ComfyUI generation not yet implemented (needs workflow JSON)")
-            print("  Creating placeholder...")
-            self._create_placeholder(raw_path, tuple(size), 'item', item_id)
+        if self.a1111_available:
+            print("Generating with A1111...")
+            negative_prompt = "background, landscape, people, blurry, low quality, jpeg artifacts"
+
+            images = self.a1111.txt2img(
+                prompt=prompt,
+                negative_prompt=negative_prompt,
+                width=size[0],
+                height=size[1],
+                steps=25,
+                cfg_scale=7.5,
+                seed=item.get('reference_seed', -1)
+            )
+
+            if images:
+                images[0].save(raw_path)
+                print("  ✓ Generated")
+            else:
+                print("  ✗ Generation failed, creating placeholder...")
+                self._create_placeholder(raw_path, tuple(size), 'item', item_id)
         else:
-            print("Creating placeholder (ComfyUI offline)...")
+            print("Creating placeholder (A1111 offline)...")
             self._create_placeholder(raw_path, tuple(size), 'item', item_id)
 
         # Post-process
@@ -319,12 +396,28 @@ class ArtPipeline:
 
         # Generate
         size = creature.get('size', [96, 96])
-        if self.comfyui_available:
-            print("⚠ ComfyUI generation not yet implemented (needs workflow JSON)")
-            print("  Creating placeholder...")
-            self._create_placeholder(raw_path, tuple(size), 'creature', creature_id)
+        if self.a1111_available:
+            print("Generating with A1111...")
+            negative_prompt = "background, landscape, people, multiple animals, blurry, low quality, jpeg artifacts"
+
+            images = self.a1111.txt2img(
+                prompt=prompt,
+                negative_prompt=negative_prompt,
+                width=size[0],
+                height=size[1],
+                steps=25,
+                cfg_scale=7.5,
+                seed=creature.get('reference_seed', -1)
+            )
+
+            if images:
+                images[0].save(raw_path)
+                print("  ✓ Generated")
+            else:
+                print("  ✗ Generation failed, creating placeholder...")
+                self._create_placeholder(raw_path, tuple(size), 'creature', creature_id)
         else:
-            print("Creating placeholder (ComfyUI offline)...")
+            print("Creating placeholder (A1111 offline)...")
             self._create_placeholder(raw_path, tuple(size), 'creature', creature_id)
 
         # Post-process
