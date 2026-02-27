@@ -8,5 +8,27 @@ extends Node
 ## Assets are registered with AssetManager on _ready().
 
 func _ready():
+	# Backgrounds
+	AssetManager.register("bg_ancient_tree", "res://assets/backgrounds/ancient_tree.png")
+	AssetManager.register("bg_cairn_night", "res://assets/backgrounds/cairn_night.png")
+	AssetManager.register("bg_forest_clearing", "res://assets/backgrounds/forest_clearing.png")
+	AssetManager.register("bg_standing_stone_path", "res://assets/backgrounds/standing_stone_path.png")
+	AssetManager.register("bg_well_clearing", "res://assets/backgrounds/well_clearing.png")
+
+	# Character sprites
+	AssetManager.register("brigid_celebrate", "res://assets/sprites/brigid/celebrate.png")
+	AssetManager.register("brigid_idle_front", "res://assets/sprites/brigid/idle_front.png")
+	AssetManager.register("brigid_idle_side", "res://assets/sprites/brigid/idle_side.png")
+	AssetManager.register("brigid_interact", "res://assets/sprites/brigid/interact.png")
+	AssetManager.register("brigid_play_flute", "res://assets/sprites/brigid/play_flute.png")
+	AssetManager.register("brigid_think", "res://assets/sprites/brigid/think.png")
+	AssetManager.register("brigid_walk_front", "res://assets/sprites/brigid/walk_front.png")
+	AssetManager.register("brigid_walk_side", "res://assets/sprites/brigid/walk_side.png")
+	AssetManager.register("forest_spirit_gesture", "res://assets/sprites/forest_spirit/gesture.png")
+	AssetManager.register("forest_spirit_idle", "res://assets/sprites/forest_spirit/idle.png")
+
 	# Items
+	AssetManager.register("item_fipple_flute", "res://assets/sprites/items/fipple_flute.png")
 	AssetManager.register("item_glowing_mushroom", "res://assets/sprites/items/glowing_mushroom.png")
+	AssetManager.register("item_standing_stone_object", "res://assets/sprites/items/standing_stone_object.png")
+	AssetManager.register("item_wooden_staff", "res://assets/sprites/items/wooden_staff.png")
