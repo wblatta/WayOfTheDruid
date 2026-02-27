@@ -137,10 +137,10 @@ class ArtPipeline:
         if self.comfyui_available:
             print("⚠ ComfyUI generation not yet implemented (needs workflow JSON)")
             print("  Creating placeholder...")
-            self._create_placeholder(raw_path, (128, 192))
+            self._create_placeholder(raw_path, (128, 192), 'character', char_id, state_id)
         else:
             print("Creating placeholder (ComfyUI offline)...")
-            self._create_placeholder(raw_path, (128, 192))
+            self._create_placeholder(raw_path, (128, 192), 'character', char_id, state_id)
 
         # Post-process: remove background + pixelate
         print("Post-processing...")
@@ -198,10 +198,10 @@ class ArtPipeline:
         if self.comfyui_available:
             print("⚠ ComfyUI generation not yet implemented (needs workflow JSON)")
             print("  Creating placeholder...")
-            self._create_placeholder(raw_path, (1280, 720))
+            self._create_placeholder(raw_path, (1280, 720), 'background', bg_id)
         else:
             print("Creating placeholder (ComfyUI offline)...")
-            self._create_placeholder(raw_path, (1280, 720))
+            self._create_placeholder(raw_path, (1280, 720), 'background', bg_id)
 
         # Post-process: pixelate only
         print("Post-processing...")
@@ -260,10 +260,10 @@ class ArtPipeline:
         if self.comfyui_available:
             print("⚠ ComfyUI generation not yet implemented (needs workflow JSON)")
             print("  Creating placeholder...")
-            self._create_placeholder(raw_path, tuple(size))
+            self._create_placeholder(raw_path, tuple(size), 'item', item_id)
         else:
             print("Creating placeholder (ComfyUI offline)...")
-            self._create_placeholder(raw_path, tuple(size))
+            self._create_placeholder(raw_path, tuple(size), 'item', item_id)
 
         # Post-process
         print("Post-processing...")
@@ -322,10 +322,10 @@ class ArtPipeline:
         if self.comfyui_available:
             print("⚠ ComfyUI generation not yet implemented (needs workflow JSON)")
             print("  Creating placeholder...")
-            self._create_placeholder(raw_path, tuple(size))
+            self._create_placeholder(raw_path, tuple(size), 'creature', creature_id)
         else:
             print("Creating placeholder (ComfyUI offline)...")
-            self._create_placeholder(raw_path, tuple(size))
+            self._create_placeholder(raw_path, tuple(size), 'creature', creature_id)
 
         # Post-process
         print("Post-processing...")
@@ -349,9 +349,12 @@ class ArtPipeline:
 
         return True
 
-    def _create_placeholder(self, path: Path, size: tuple):
-        """Create a placeholder image."""
-        img = Image.new('RGBA', size, (128, 128, 128, 255))
+    def _create_placeholder(self, path: Path, size: tuple, asset_type: str = 'generic',
+                           name: str = '', state: str = ''):
+        """Create an enhanced placeholder image."""
+        from placeholder_art import create_enhanced_placeholder
+
+        img = create_enhanced_placeholder(asset_type, name, size, self.palette_path, state)
         img.save(path, 'PNG')
 
 
