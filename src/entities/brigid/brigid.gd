@@ -9,7 +9,7 @@ const WALK_SPEED: float = 60.0
 var _facing_right: bool = true
 var _navigating: bool = false
 
-@onready var _visual: Node2D = $Visual
+@onready var _visual: AnimatedSprite2D = $Visual
 @onready var _nav_agent: NavigationAgent2D = $NavigationAgent2D
 
 
@@ -29,6 +29,7 @@ func _physics_process(_delta: float) -> void:
 		velocity = Vector2.ZERO
 
 	_update_facing()
+	_update_animation()
 	move_and_slide()
 
 
@@ -54,13 +55,33 @@ func _update_facing() -> void:
 		_facing_right = false
 
 	if _visual:
-		_visual.scale.x = 1.0 if _facing_right else -1.0
+		_visual.flip_h = not _facing_right
 
 
 func get_state_name() -> String:
 	if absf(velocity.x) > 0.5 or absf(velocity.y) > 0.5:
 		return "walk"
 	return "idle"
+
+
+func _update_animation() -> void:
+	if not _visual:
+		return
+
+	# Determine if we're moving more horizontally or vertically
+	var is_walking := absf(velocity.x) > 0.5 or absf(velocity.y) > 0.5
+	var is_horizontal := absf(velocity.x) > absf(velocity.y)
+
+	# Select animation based on state and direction
+	var anim_name := ""
+	if is_walking:
+		anim_name = "walk_side" if is_horizontal else "walk_front"
+	else:
+		anim_name = "idle_side" if is_horizontal else "idle_front"
+
+	# Only change animation if different
+	if _visual.animation != anim_name:
+		_visual.play(anim_name)
 
 
 func interact() -> void:

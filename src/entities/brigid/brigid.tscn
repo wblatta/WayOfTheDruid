@@ -1,9 +1,84 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://src/entities/brigid/brigid.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/brigid/idle_front.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/brigid/idle_side.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/brigid/walk_front.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/brigid/walk_side.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/brigid/interact.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/brigid/play_flute.png" id="7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/brigid/think.png" id="8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/brigid/celebrate.png" id="9"]
 
 [sub_resource type="RectangleShape2D" id="shape1"]
 size = Vector2(10, 24)
+
+[sub_resource type="SpriteFrames" id="sprite_frames"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2")
+}],
+"loop": true,
+"name": &"idle_front",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3")
+}],
+"loop": true,
+"name": &"idle_side",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4")
+}],
+"loop": true,
+"name": &"walk_front",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5")
+}],
+"loop": true,
+"name": &"walk_side",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6")
+}],
+"loop": false,
+"name": &"interact",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7")
+}],
+"loop": true,
+"name": &"play_flute",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8")
+}],
+"loop": false,
+"name": &"think",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9")
+}],
+"loop": false,
+"name": &"celebrate",
+"speed": 5.0
+}]
 
 [node name="Brigid" type="CharacterBody2D"]
 script = ExtResource("1")
@@ -12,133 +87,10 @@ script = ExtResource("1")
 position = Vector2(0, -12)
 shape = SubResource("shape1")
 
-[node name="Visual" type="Node2D" parent="."]
-
-[node name="HairBack" type="ColorRect" parent="Visual"]
-offset_left = -6.0
-offset_top = -28.0
-offset_right = 6.0
-offset_bottom = -19.0
-color = Color(0.886, 0.345, 0.133, 1)
-
-[node name="CloakOuter" type="ColorRect" parent="Visual"]
-offset_left = -7.0
-offset_top = -20.0
-offset_right = 6.0
-offset_bottom = -3.0
-color = Color(0.106, 0.263, 0.196, 1)
-
-[node name="Staff" type="ColorRect" parent="Visual"]
-offset_left = 6.0
-offset_top = -26.0
-offset_right = 8.0
-offset_bottom = -2.0
-color = Color(0.427, 0.298, 0.255, 1)
-
-[node name="StaffOrnament" type="ColorRect" parent="Visual"]
-offset_left = 5.0
-offset_top = -29.0
-offset_right = 9.0
-offset_bottom = -26.0
-color = Color(0.812, 0.71, 0.231, 1)
-
-[node name="StaffGem" type="ColorRect" parent="Visual"]
-offset_left = 6.0
-offset_top = -30.0
-offset_right = 8.0
-offset_bottom = -29.0
-color = Color(0.322, 0.718, 0.471, 1)
-
-[node name="Tunic" type="ColorRect" parent="Visual"]
-offset_left = -5.0
-offset_top = -20.0
-offset_right = 5.0
-offset_bottom = -4.0
-color = Color(0.176, 0.416, 0.31, 1)
-
-[node name="Undershirt" type="ColorRect" parent="Visual"]
-offset_left = -3.0
-offset_top = -20.0
-offset_right = 3.0
-offset_bottom = -17.0
-color = Color(0.843, 0.8, 0.784, 1)
-
-[node name="CloakClasp" type="ColorRect" parent="Visual"]
-offset_left = -1.0
-offset_top = -20.0
-offset_right = 1.0
-offset_bottom = -18.0
-color = Color(1, 0.843, 0, 1)
-
-[node name="Belt" type="ColorRect" parent="Visual"]
-offset_left = -6.0
-offset_top = -10.0
-offset_right = 5.0
-offset_bottom = -8.0
-color = Color(0.243, 0.149, 0.137, 1)
-
-[node name="BeltBuckle" type="ColorRect" parent="Visual"]
-offset_left = -1.0
-offset_top = -10.0
-offset_right = 2.0
-offset_bottom = -8.0
-color = Color(0.804, 0.498, 0.196, 1)
-
-[node name="BootLeft" type="ColorRect" parent="Visual"]
-offset_left = -5.0
-offset_top = -3.0
-offset_right = -1.0
-offset_bottom = 0.0
-color = Color(0.243, 0.149, 0.137, 1)
-
-[node name="BootRight" type="ColorRect" parent="Visual"]
-offset_left = 1.0
-offset_top = -3.0
-offset_right = 5.0
-offset_bottom = 0.0
-color = Color(0.243, 0.149, 0.137, 1)
-
-[node name="Face" type="ColorRect" parent="Visual"]
-offset_left = -4.0
-offset_top = -27.0
-offset_right = 4.0
-offset_bottom = -20.0
-color = Color(0.843, 0.8, 0.784, 1)
-
-[node name="HairTop" type="ColorRect" parent="Visual"]
-offset_left = -5.0
-offset_top = -28.0
-offset_right = 5.0
-offset_bottom = -25.0
-color = Color(0.8, 0.2, 0.2, 1)
-
-[node name="HairSideL" type="ColorRect" parent="Visual"]
-offset_left = -6.0
-offset_top = -26.0
-offset_right = -4.0
-offset_bottom = -20.0
-color = Color(0.886, 0.345, 0.133, 1)
-
-[node name="HairSideR" type="ColorRect" parent="Visual"]
-offset_left = 4.0
-offset_top = -26.0
-offset_right = 6.0
-offset_bottom = -20.0
-color = Color(0.886, 0.345, 0.133, 1)
-
-[node name="Eye" type="ColorRect" parent="Visual"]
-offset_left = 0.0
-offset_top = -25.0
-offset_right = 3.0
-offset_bottom = -23.0
-color = Color(1, 1, 1, 1)
-
-[node name="Pupil" type="ColorRect" parent="Visual"]
-offset_left = 1.0
-offset_top = -25.0
-offset_right = 2.0
-offset_bottom = -23.0
-color = Color(0.11, 0.11, 0.18, 1)
+[node name="Visual" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -16)
+sprite_frames = SubResource("sprite_frames")
+animation = &"idle_front"
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="."]
 

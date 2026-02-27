@@ -12,11 +12,13 @@ const GROUND_Y: float = 153.0
 
 var _brigid: Brigid
 var _brigid_scene: PackedScene = preload("res://src/entities/brigid/brigid.tscn")
+var _background_sprite: Sprite2D
 
 @onready var _nav_region: NavigationRegion2D = $NavigationRegion2D
 
 
 func _ready() -> void:
+	_build_background_sprite()
 	_build_room()
 	_setup_walkable_area()
 	_place_hotspots()
@@ -37,6 +39,21 @@ func get_brigid() -> Brigid:
 
 
 # ── Room Construction ──────────────────────────────────────────────────────
+
+func _build_background_sprite() -> void:
+	# Load AI-generated background from AssetManager
+	var bg_texture := AssetManager.get_asset("bg_forest_clearing")
+	if bg_texture:
+		_background_sprite = Sprite2D.new()
+		_background_sprite.texture = bg_texture
+		_background_sprite.centered = false
+		_background_sprite.position = Vector2.ZERO
+		_background_sprite.z_index = -100  # Behind all procedural content
+		add_child(_background_sprite)
+		print("[SideView] Loaded AI-generated background: bg_forest_clearing")
+	else:
+		push_warning("[SideView] Failed to load background, falling back to procedural")
+
 
 func _build_room() -> void:
 	_build_sky()
