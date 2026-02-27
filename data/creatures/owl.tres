@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CreatureData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/resources/creature_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+creature_id = "owl"
+creature_name = "Barn Owl"
+description = "A barn owl with a heart-shaped face and silent wings roosts in a hollow tree. Its dark eyes hold the weight of many nights' secrets."
+encounter_type = 2
+size = 1
+possible_outcomes = [3]
+phrase_to_teach = "phrase_night_wisdom"
+sprite_asset_id = "creature_owl"
+difficulty_plays_required = 2
+blight_level = 0.0
+encounter_text = "The owl rotates its head to fix you with an unblinking stare. It will share what it knows - if you prove worthy of night's secrets."
+success_text = "The owl's hoots form a pattern - a phrase of darkness and hidden knowledge. It then disappears on silent wings."
+failure_text = "The owl's eyes narrow in disappointment. It melts back into shadow, its secrets kept."

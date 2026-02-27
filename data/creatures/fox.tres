@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CreatureData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/resources/creature_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+creature_id = "fox"
+creature_name = "Red Fox"
+description = "A rust-red fox with a magnificent bushy tail, its eyes gleaming with cunning intelligence. It sits at a crossroads, waiting."
+encounter_type = 3
+size = 1
+possible_outcomes = [0, 1]
+companion_abilities = ["find_hidden_paths", "detect_secrets"]
+sprite_asset_id = "creature_fox"
+difficulty_plays_required = 2
+blight_level = 0.0
+encounter_text = "A fox sits perfectly still where three paths meet. Its eyes follow your every move - calculating, considering."
+success_text = "The fox's tail sweeps once across the ground, and it trots to your side. You sense it knows every hidden way through these woods."
+failure_text = "The fox yawns, unimpressed, and slinks into the undergrowth. You hear its bark echoing - was it laughing?"

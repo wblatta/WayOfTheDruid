@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CreatureData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/resources/creature_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+creature_id = "crow"
+creature_name = "Crow"
+description = "A glossy black crow with intelligent eyes that seem to see right through you. It caws sharply, demanding attention."
+encounter_type = 3
+size = 0
+possible_outcomes = [0]
+companion_abilities = ["scout_ahead", "warn_danger", "collect_shiny"]
+sprite_asset_id = "creature_crow"
+difficulty_plays_required = 1
+blight_level = 0.0
+encounter_text = "A crow lands on a nearby branch, tilting its head to study you. It caws once - neither threat nor greeting, but something between."
+success_text = "The crow spreads its wings and settles on your pack. You sense its keen eyes will watch the path ahead."
+failure_text = "The crow gives a disappointed caw and takes wing, circling once before disappearing over the treetops."

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CreatureData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/resources/creature_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+creature_id = "salmon"
+creature_name = "Salmon of Knowledge"
+description = "A large silver salmon rests in a pool that grows shallower by the moment. Its scales shimmer with otherworldly iridescence - this is the Salmon of Knowledge from the old tales."
+encounter_type = 1
+size = 1
+possible_outcomes = [3]
+phrase_to_teach = "phrase_deep_wisdom"
+sprite_asset_id = "creature_salmon"
+difficulty_plays_required = 2
+blight_level = 0.4
+encounter_text = "The legendary salmon floats in dwindling water. Once, eating this fish granted all knowledge. Now it merely seeks to survive another day."
+success_text = "The salmon leaps! For one moment, it hangs in the air, and ancient wisdom flows into your mind. Then it splashes down and swims away to deeper waters."
+failure_text = "The salmon sinks deeper into the murky pool, its light dimming. The knowledge it carries slips further from reach."

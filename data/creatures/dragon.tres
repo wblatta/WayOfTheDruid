@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CreatureData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/resources/creature_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+creature_id = "dragon"
+creature_name = "Celtic Dragon"
+description = "A serpentine dragon coils around ancient standing stones, its scales etched with Celtic knotwork patterns that seem to move. Unlike the dragons of legend, this one's eyes hold wisdom rather than malice."
+encounter_type = 2
+size = 2
+possible_outcomes = [3]
+phrase_to_teach = "phrase_ancient_song"
+sprite_asset_id = "creature_dragon"
+difficulty_plays_required = 5
+blight_level = 0.1
+encounter_text = "The dragon uncoils slowly, its enormous head lowering to regard you eye-to-eye. It is ancient beyond measure, and it guards the deepest mysteries. Only those who truly understand the music may pass."
+success_text = "The dragon's eyes close. It begins to hum - a sound like the earth itself singing. The ancient song it teaches makes the stones resonate in harmony."
+failure_text = "The dragon's eyes dim with disappointment. It coils tighter around the stones, its secrets remaining locked for another age."

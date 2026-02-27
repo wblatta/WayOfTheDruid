@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CreatureData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/resources/creature_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+creature_id = "snake"
+creature_name = "Emerald Serpent"
+description = "A serpent with emerald scales and bronze markings coils on sun-warmed stone. In a land where St. Patrick 'drove out all snakes,' its presence is mythic - a creature that should not be."
+encounter_type = 1
+size = 0
+possible_outcomes = [1, 2]
+item_drop = "item_shed_skin"
+sprite_asset_id = "creature_snake"
+difficulty_plays_required = 1
+blight_level = 0.1
+encounter_text = "A serpent that should not exist in Ireland watches you with ancient eyes. It is lost, lingering in a land that no longer remembers its kind."
+success_text = "The serpent uncoils and glides forward, leaving a perfect shed skin in thanks before vanishing into the undergrowth - back to whatever myth birthed it."
+failure_text = "The serpent fades like morning mist, a creature caught between legend and reality, unable to find its way home."
