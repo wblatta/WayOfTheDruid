@@ -1,0 +1,282 @@
+version: "1.0"
+palette_path: "pipeline/master_palette.png"
+
+# Target resolutions for different asset types
+target_resolution:
+  background: [1280, 720]  # 4x native 320×180
+  character: [128, 192]     # 4x scaled from 32x48 base
+  item: [64, 64]           # 4x scaled from 16x16 base
+  tile: [128, 128]         # 4x scaled from 32x32 base
+
+# Locked style fragments ensure visual consistency across all generations
+style:
+  locked_fragments:
+    - "pixel art"
+    - "point and click adventure game"
+    - "LucasArts style"
+    - "16-bit era aesthetic"
+    - "Celtic fantasy"
+    - "painterly backgrounds"
+    - "atmospheric lighting"
+    - "clean outlines"
+
+  negative_prompt: "3d, realistic, photograph, blur, modern, anime, cartoon, low quality"
+
+# Character definitions with multiple states/poses
+characters:
+  - id: brigid
+    name: "Brigid"
+    description: "Young Irish woman with wavy auburn/red hair, green tunic with Celtic knotwork embroidery, brown leather boots, wooden staff with gold Celtic spiral ornament, bronze belt buckle, warm skin tone"
+    reference_seed: 42
+    palette_emphasis:
+      - geantrai_primary      # Gold tones
+      - forest_canopy         # Green tunic
+      - celtic_bronze         # Belt buckle
+      - rowan                 # Red hair
+      - bark                  # Staff
+    states:
+      - id: idle_front
+        description: "Standing still facing viewer, holding staff upright, neutral expression"
+        facing: front
+
+      - id: idle_side
+        description: "Standing still in profile, staff at side, neutral expression"
+        facing: side
+
+      - id: walk_front
+        description: "Walking toward viewer, mid-stride, one foot forward, staff in hand"
+        facing: front
+
+      - id: walk_side
+        description: "Walking in profile, mid-stride, staff swinging slightly"
+        facing: side
+
+      - id: interact
+        description: "Reaching forward with one hand, examining something, curious expression"
+        facing: front
+
+      - id: play_flute
+        description: "Holding fipple flute to lips, playing, eyes closed, peaceful expression"
+        facing: side
+
+      - id: think
+        description: "Hand on chin, contemplative pose, looking slightly upward"
+        facing: front
+
+      - id: celebrate
+        description: "Arms raised in joy, staff held high, happy expression"
+        facing: front
+
+  - id: forest_spirit
+    name: "Forest Spirit"
+    description: "Ethereal translucent figure, purple and lavender glowing aura, no solid form below waist (wisps/trails), moonlight core, glowing purple eyes, white and gold sparkle particles, Celtic spirit aesthetic"
+    reference_seed: 73
+    palette_emphasis:
+      - suantrai_primary      # Purple glow
+      - suantrai_lavender     # Lavender highlights
+      - moonlight             # Core light
+      - celtic_gold_knot      # Sparkles
+    states:
+      - id: idle
+        description: "Floating gently, wisps trailing downward, calm ethereal presence"
+        facing: front
+
+      - id: gesture
+        description: "Arm extended, hand glowing, magical gesture, swirling wisps"
+        facing: front
+
+# Background scene definitions
+backgrounds:
+  - id: forest_clearing
+    name: "Forest Clearing"
+    description: "Ancient oak forest clearing with massive oak tree on left, thick roots and branching canopy, morning light filtering through leaves, distant blue hills, grassy ground with path, smaller trees in background, Celtic atmosphere"
+    size: [1280, 720]
+    time_of_day: morning
+    strain_mood: geantrai
+    palette_emphasis:
+      - sky_morning
+      - forest_canopy
+      - forest_deep
+      - earth_soil
+      - goltrai_ice  # Distant hills
+    reference: "docs/Gemini2_sampleImage.png"
+    notes: "Establishes the main forest environment. No characters in background."
+
+  - id: ancient_tree
+    name: "Ancient Tree Portal"
+    description: "Massive ancient oak tree with glowing Celtic spiral carved in trunk, golden light emanating from spiral, deer and wolf spirits visible in ethereal form, misty forest background, stream visible, magical atmosphere"
+    size: [1280, 720]
+    time_of_day: golden_hour
+    strain_mood: geantrai
+    palette_emphasis:
+      - forest_deep
+      - celtic_gold_knot
+      - geantrai_bright_gold
+      - fog
+      - water_stream
+    reference: "docs/Gemini2_sampleImage.png"
+    notes: "Key story location. Spiral should glow prominently."
+
+  - id: cairn_night
+    name: "Stone Cairn at Night"
+    description: "Ancient stone burial cairn with dark doorway entrance, crescent moon in night sky, standing stones visible, purple and violet mystical glow from doorway, owl perched on cairn, starlit atmosphere"
+    size: [1280, 720]
+    time_of_day: night
+    strain_mood: suantrai
+    palette_emphasis:
+      - sky_night
+      - stone_dolmen
+      - stone_grey
+      - suantrai_twilight
+      - moonlight
+    reference: "docs/Gemini1_sampleImage.png"
+    notes: "Mysterious threshold location. Should feel liminal."
+
+  - id: well_clearing
+    name: "Well in Forest Clearing"
+    description: "Old stone well with wooden frame and peaked roof, rope hanging down, moss growing on stones, surrounded by forest, dappled sunlight, peaceful atmosphere"
+    size: [1280, 720]
+    time_of_day: day
+    strain_mood: geantrai
+    palette_emphasis:
+      - stone_light
+      - bark
+      - forest_moss
+      - sky_noon
+    notes: "Side view screen 1 centerpiece"
+
+  - id: standing_stone_path
+    name: "Standing Stone and Forest Path"
+    description: "Tall standing stone with ogham inscriptions (vertical lines), forest path winding past, undergrowth with ferns and heather, medium trees in background, atmospheric forest scene"
+    size: [1280, 720]
+    time_of_day: day
+    strain_mood: geantrai
+    palette_emphasis:
+      - stone_light
+      - stone_chalk  # Inscriptions
+      - forest_fern
+      - heather
+    notes: "Side view screen 2 centerpiece"
+
+# Item/object definitions
+items:
+  - id: glowing_mushroom
+    name: "Glowing Mushroom"
+    description: "Bioluminescent mushroom with pale cream stem, glowing green cap with subtle highlights, faint halo of light around it, magical forest item"
+    size: [64, 64]
+    transparent_bg: true
+    palette_emphasis:
+      - forest_moss      # Green cap
+      - forest_lichen    # Glow
+      - earth_sand       # Pale stem
+    notes: "Should be centered in frame with glow effect"
+
+  - id: standing_stone_object
+    name: "Standing Stone (Object)"
+    description: "Tall tapered monolith standing stone with ogham inscription, lichen patches, weathered gray stone, Celtic monument"
+    size: [64, 128]
+    transparent_bg: true
+    palette_emphasis:
+      - stone_light
+      - stone_grey
+      - forest_lichen
+      - stone_chalk  # Inscription
+    notes: "Taller object, 1:2 aspect ratio"
+
+  - id: wooden_staff
+    name: "Brigid's Staff"
+    description: "Wooden walking staff with Celtic spiral carved at top, gold inlay in spiral, simple natural wood"
+    size: [32, 128]
+    transparent_bg: true
+    palette_emphasis:
+      - bark
+      - celtic_gold_knot
+    notes: "Vertical item, thin"
+
+  - id: fipple_flute
+    name: "Fipple Flute"
+    description: "Wooden fipple flute (Irish whistle), six finger holes, natural wood finish, simple Celtic instrument"
+    size: [64, 32]
+    transparent_bg: true
+    palette_emphasis:
+      - bark
+      - earth_clay
+    notes: "Horizontal item"
+
+# UI elements
+ui_elements:
+  - id: dialogue_frame
+    name: "Dialogue Box Frame"
+    description: "Celtic knotwork border frame for dialogue text, ornate corners with spiral patterns, dark background panel, gold and bronze accents"
+    size: [640, 180]
+    transparent_bg: false
+    palette_emphasis:
+      - ui_bg_dark
+      - celtic_gold_knot
+      - celtic_bronze
+    notes: "9-patch compatible frame"
+
+  - id: inventory_slot
+    name: "Inventory Slot Frame"
+    description: "Small square frame with Celtic border for inventory items, subtle depth"
+    size: [64, 64]
+    transparent_bg: false
+    palette_emphasis:
+      - ui_bg_mid
+      - celtic_bronze
+    notes: "Repeatable UI element"
+
+# Generation settings per asset type
+generation_settings:
+  background:
+    steps: 30
+    cfg_scale: 7.5
+    sampler: "euler_a"
+    pixelate_grid: 8  # Scale down to 12.5%, back up 800%
+
+  character:
+    steps: 35
+    cfg_scale: 8.0
+    sampler: "euler_a"
+    pixelate_grid: 4
+    use_ipadapter: true
+    ipadapter_weight: 0.75
+
+  item:
+    steps: 25
+    cfg_scale: 7.0
+    sampler: "euler_a"
+    pixelate_grid: 4
+
+  ui:
+    steps: 25
+    cfg_scale: 7.0
+    sampler: "euler_a"
+    pixelate_grid: 2
+
+# Post-processing pipeline configuration
+postprocessing:
+  background:
+    - pixelate
+    - palette_match
+
+  character:
+    - remove_background
+    - pixelate
+    - palette_match
+
+  item:
+    - remove_background
+    - pixelate
+    - palette_match
+
+  ui:
+    - pixelate
+    - palette_match
+
+# Output paths (relative to project root)
+output_paths:
+  backgrounds: "assets/backgrounds"
+  characters: "assets/sprites/{character_id}"
+  items: "assets/sprites/items"
+  ui: "assets/ui/generated"

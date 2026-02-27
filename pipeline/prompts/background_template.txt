@@ -1,0 +1,1 @@
+{description}, {base_style}, {time_of_day} lighting, {strain_mood} atmosphere, no characters, no people, isometric perspective, environmental art, background scene, --ar 16:9
