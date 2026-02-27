@@ -74,6 +74,18 @@ class GodotIntegrator:
                     'type': 'item'
                 })
 
+        # Scan creatures
+        creature_dir = self.project_root / "assets/sprites/creatures"
+        if creature_dir.exists():
+            for png_file in creature_dir.glob('*.png'):
+                asset_id = f"creature_{png_file.stem}"
+                rel_path = png_file.relative_to(self.project_root)
+                self.assets.append({
+                    'id': asset_id,
+                    'path': f"res://{rel_path}",
+                    'type': 'creature'
+                })
+
         print(f"Found {len(self.assets)} assets")
         return self.assets
 
@@ -99,6 +111,7 @@ class GodotIntegrator:
             backgrounds = [a for a in self.assets if a['type'] == 'background']
             characters = [a for a in self.assets if a['type'] == 'character']
             items = [a for a in self.assets if a['type'] == 'item']
+            creatures = [a for a in self.assets if a['type'] == 'creature']
 
             # Backgrounds
             if backgrounds:
@@ -118,6 +131,13 @@ class GodotIntegrator:
             if items:
                 lines.append("\t# Items")
                 for asset in sorted(items, key=lambda a: a['id']):
+                    lines.append(f'\tAssetManager.register("{asset["id"]}", "{asset["path"]}")')
+                lines.append("")
+
+            # Creatures
+            if creatures:
+                lines.append("\t# Creatures")
+                for asset in sorted(creatures, key=lambda a: a['id']):
                     lines.append(f'\tAssetManager.register("{asset["id"]}", "{asset["path"]}")')
 
         # Write file

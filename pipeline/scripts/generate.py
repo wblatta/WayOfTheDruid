@@ -287,6 +287,68 @@ class ArtPipeline:
 
         return True
 
+    def generate_creature(self, creature: Dict[str, Any]) -> bool:
+        """Generate a creature sprite."""
+        creature_id = creature['id']
+
+        print(f"\n{'='*60}")
+        print(f"Generating: {creature_id} (creature)")
+        print(f"{'='*60}")
+
+        # Build paths
+        output_dir = self.project_root / "assets/sprites/creatures"
+        output_dir.mkdir(parents=True, exist_ok=True)
+
+        raw_path = self.project_root / "pipeline/output/raw" / f"{creature_id}.png"
+        processed_path = self.project_root / "pipeline/output/processed" / f"{creature_id}.png"
+        final_path = self.project_root / "pipeline/output/palette_matched" / f"{creature_id}.png"
+        asset_path = output_dir / f"{creature_id}.png"
+
+        # Create output directories
+        for path in [raw_path, processed_path, final_path]:
+            path.parent.mkdir(parents=True, exist_ok=True)
+
+        # Check if we should skip
+        if asset_path.exists():
+            print(f"⊘ Already exists: {asset_path}")
+            return True
+
+        # Build prompt
+        prompt = self._build_prompt('item', creature)  # Reuse item template for now
+        print(f"Prompt: {prompt[:100]}...")
+
+        # Generate
+        size = creature.get('size', [96, 96])
+        if self.comfyui_available:
+            print("⚠ ComfyUI generation not yet implemented (needs workflow JSON)")
+            print("  Creating placeholder...")
+            self._create_placeholder(raw_path, tuple(size))
+        else:
+            print("Creating placeholder (ComfyUI offline)...")
+            self._create_placeholder(raw_path, tuple(size))
+
+        # Post-process
+        print("Post-processing...")
+        if not postprocess_item(raw_path, processed_path, pixel_size=4):
+            print("✗ Post-processing failed")
+            return False
+
+        # Palette match
+        print("Matching to palette...")
+        success, stats = match_to_palette(processed_path, self.palette_path, final_path)
+        if not success:
+            print("✗ Palette matching failed")
+            return False
+
+        print(f"  Colors: {stats['unique_colors_before']} → {stats['unique_colors_after']}")
+
+        # Copy to assets directory
+        import shutil
+        shutil.copy(final_path, asset_path)
+        print(f"✓ Saved: {asset_path}")
+
+        return True
+
     def _create_placeholder(self, path: Path, size: tuple):
         """Create a placeholder image."""
         img = Image.new('RGBA', size, (128, 128, 128, 255))
@@ -296,7 +358,7 @@ class ArtPipeline:
 def main():
     parser = argparse.ArgumentParser(description="AI Art Generation Pipeline")
     parser.add_argument('--asset', help="Generate specific asset (e.g., 'brigid_idle_front')")
-    parser.add_argument('--type', choices=['characters', 'backgrounds', 'items'],
+    parser.add_argument('--type', choices=['characters', 'backgrounds', 'items', 'creatures'],
                         help="Asset type to generate")
     parser.add_argument('--all', action='store_true', help="Generate all assets of type")
     parser.add_argument('--config', type=Path,
@@ -342,6 +404,13 @@ def main():
         for item in pipeline.config.get('items', []):
             total_count += 1
             if pipeline.generate_item(item):
+                success_count += 1
+
+    # Generate all creatures
+    if args.type == 'creatures' or args.all:
+        for creature in pipeline.config.get('creatures', []):
+            total_count += 1
+            if pipeline.generate_creature(creature):
                 success_count += 1
 
     # Single asset generation

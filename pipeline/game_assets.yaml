@@ -85,6 +85,130 @@ characters:
         description: "Arm extended, hand glowing, magical gesture, swirling wisps"
         facing: front
 
+# Creature encounters - real-world Irish animals
+creatures:
+  # SMALL creatures (easy encounters, 1 play required)
+  - id: bee
+    name: "Bee"
+    description: "Small Irish honeybee with fuzzy body, translucent wings, yellow and black stripes, Celtic forest insect"
+    size: [64, 64]
+    encounter_type: companion
+    reference_seed: 100
+
+  - id: hare
+    name: "Hare"
+    description: "Irish mountain hare with long ears, brown fur, powerful hind legs, alert expression, wild rabbit"
+    size: [64, 64]
+    encounter_type: lost
+    reference_seed: 101
+
+  - id: crow
+    name: "Crow"
+    description: "Black crow with glossy feathers, intelligent eyes, Celtic corvid, perched or in flight"
+    size: [64, 64]
+    encounter_type: companion
+    reference_seed: 102
+
+  - id: snake
+    name: "Snake"
+    description: "Serpent with scaled body, coiled or slithering, mythic Irish snake, emerald green with bronze markings"
+    size: [64, 64]
+    encounter_type: lost
+    reference_seed: 103
+
+  # MEDIUM creatures (moderate encounters, 2-3 plays required)
+  - id: fox
+    name: "Fox"
+    description: "Red fox with bushy tail, pointed ears, cunning eyes, Irish wildlife, stalking or sitting"
+    size: [96, 96]
+    encounter_type: companion
+    reference_seed: 104
+
+  - id: wolf
+    name: "Wolf"
+    description: "Gray wolf with sharp eyes, powerful build, wild predator, Irish wolf standing alert"
+    size: [96, 96]
+    encounter_type: blighted
+    reference_seed: 105
+
+  - id: boar
+    name: "Wild Boar"
+    description: "Wild boar with tusks, bristled fur, muscular body, aggressive stance, Celtic forest boar"
+    size: [96, 96]
+    encounter_type: blighted
+    reference_seed: 106
+
+  - id: crane
+    name: "Crane"
+    description: "Tall crane with long neck, elegant posture, white and gray feathers, Irish wetland bird"
+    size: [96, 96]
+    encounter_type: lost
+    reference_seed: 107
+
+  - id: eagle
+    name: "Eagle"
+    description: "Golden eagle with broad wings, sharp talons, powerful beak, Irish bird of prey, soaring or perched"
+    size: [96, 96]
+    encounter_type: guardian
+    reference_seed: 108
+
+  - id: owl
+    name: "Owl"
+    description: "Barn owl with heart-shaped face, keen eyes, silent wings, Irish night bird, perched on branch"
+    size: [96, 96]
+    encounter_type: guardian
+    reference_seed: 109
+
+  - id: salmon
+    name: "Salmon of Knowledge"
+    description: "Large salmon with silver scales, spotted pattern, wise eyes, Celtic mythic fish, swimming"
+    size: [96, 64]
+    encounter_type: lost
+    reference_seed: 110
+
+  # LARGE creatures (hard encounters, 3-5 plays required)
+  - id: stag
+    name: "Stag"
+    description: "Noble stag with large antlers, muscular body, proud stance, Irish red deer, majestic forest creature"
+    size: [128, 128]
+    encounter_type: guardian
+    reference_seed: 111
+
+  - id: bear
+    name: "Bear"
+    description: "Powerful brown bear with thick fur, sharp claws, massive build, Celtic forest bear, standing or on all fours"
+    size: [128, 128]
+    encounter_type: blighted
+    reference_seed: 112
+
+  - id: wolfhound
+    name: "Irish Wolfhound"
+    description: "Massive Irish wolfhound with shaggy gray coat, gentle eyes, loyal stance, tallest dog breed"
+    size: [128, 128]
+    encounter_type: companion
+    reference_seed: 113
+
+  - id: white_mare
+    name: "White Mare"
+    description: "Beautiful white horse with flowing mane, graceful posture, divine presence, Epona-like sacred mare"
+    size: [128, 128]
+    encounter_type: guardian
+    reference_seed: 114
+
+  - id: bull
+    name: "Sacred Bull"
+    description: "Massive bull with curved horns, muscular shoulders, powerful stance, Celtic Táin bull, brown with white markings"
+    size: [128, 128]
+    encounter_type: blighted
+    reference_seed: 115
+
+  - id: dragon
+    name: "Celtic Dragon"
+    description: "Serpentine dragon with scaled body, Celtic knotwork patterns, wise eyes, not evil but ancient and powerful"
+    size: [128, 128]
+    encounter_type: guardian
+    reference_seed: 116
+
 # Background scene definitions
 backgrounds:
   - id: forest_clearing
