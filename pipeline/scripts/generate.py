@@ -23,14 +23,14 @@ except ImportError as e:
 
 # Import our pipeline modules
 try:
-    from a1111_client import A1111Client
+    from fooocus_client import FooocusClient
     from postprocess import postprocess_background, postprocess_sprite, postprocess_item
     from palette_matcher import match_to_palette
 except ImportError:
     # Try adding scripts dir to path
     scripts_dir = Path(__file__).parent
     sys.path.insert(0, str(scripts_dir))
-    from a1111_client import A1111Client
+    from fooocus_client import FooocusClient
     from postprocess import postprocess_background, postprocess_sprite, postprocess_item
     from palette_matcher import match_to_palette
 
@@ -42,16 +42,16 @@ class ArtPipeline:
         self.project_root = config_path.parent.parent
         self.config = self._load_config(config_path)
         self.palette_path = self.project_root / self.config['palette_path']
-        self.a1111 = A1111Client()
-        self.a1111_available = False
+        self.fooocus = FooocusClient()
+        self.fooocus_available = False
 
-        # Check A1111 availability
-        print("Checking Automatic1111 server...")
-        if self.a1111.is_available():
-            print("✓ A1111 server available")
-            self.a1111_available = True
+        # Check Fooocus availability
+        print("Checking Fooocus API server...")
+        if self.fooocus.is_available():
+            print("✓ Fooocus server available")
+            self.fooocus_available = True
         else:
-            print("⚠ A1111 server not available - will use cached/placeholder mode")
+            print("⚠ Fooocus server not available - will use cached/placeholder mode")
 
     def _load_config(self, config_path: Path) -> Dict[str, Any]:
         """Load game_assets.yaml configuration."""
@@ -133,9 +133,9 @@ class ArtPipeline:
         prompt = self._build_prompt('character', prompt_data)
         print(f"Prompt: {prompt[:100]}...")
 
-        # Generate with A1111 (or use placeholder)
-        if self.a1111_available:
-            print("Generating with A1111...")
+        # Generate with Fooocus (or use placeholder)
+        if self.fooocus_available:
+            print("Generating with Fooocus...")
 
             # Set up generation parameters
             negative_prompt = "blurry, low quality, jpeg artifacts, ugly, duplicate, morbid, mutilated, extra fingers, mutated hands, poorly drawn hands, poorly drawn face, mutation, deformed, bad anatomy, bad proportions, extra limbs, cloned face, disfigured, gross proportions, malformed limbs, missing arms, missing legs, extra arms, extra legs"
@@ -144,24 +144,24 @@ class ArtPipeline:
             reference_path = self.project_root / f"pipeline/reference_images/{char_id}_base.png"
 
             if reference_path.exists():
-                # Use ControlNet for consistency with previous pose
+                # Use img2img for consistency with previous pose
                 print(f"  Using reference image: {reference_path.name}")
                 reference_img = Image.open(reference_path)
-                images = self.a1111.controlnet_txt2img(
+                images = self.fooocus.img2img(
                     prompt=prompt,
-                    reference_image=reference_img,
+                    init_image=reference_img,
                     negative_prompt=negative_prompt,
                     width=128,
                     height=192,
                     steps=25,
                     cfg_scale=7.5,
                     seed=character.get('reference_seed', -1),
-                    controlnet_weight=0.7
+                    denoise=0.6  # Moderate variation while keeping character consistent
                 )
             else:
                 # First generation - create reference
                 print(f"  Creating new reference image")
-                images = self.a1111.txt2img(
+                images = self.fooocus.txt2img(
                     prompt=prompt,
                     negative_prompt=negative_prompt,
                     width=128,
@@ -184,7 +184,7 @@ class ArtPipeline:
                 print("  ✗ Generation failed, creating placeholder...")
                 self._create_placeholder(raw_path, (128, 192), 'character', char_id, state_id)
         else:
-            print("Creating placeholder (A1111 offline)...")
+            print("Creating placeholder (Fooocus offline)...")
             self._create_placeholder(raw_path, (128, 192), 'character', char_id, state_id)
 
         # Post-process: remove background + pixelate
@@ -240,11 +240,11 @@ class ArtPipeline:
         print(f"Prompt: {prompt[:100]}...")
 
         # Generate
-        if self.a1111_available:
-            print("Generating with A1111...")
+        if self.fooocus_available:
+            print("Generating with Fooocus...")
             negative_prompt = "characters, people, animals, text, watermark, signature, blurry, low quality, jpeg artifacts"
 
-            images = self.a1111.txt2img(
+            images = self.fooocus.txt2img(
                 prompt=prompt,
                 negative_prompt=negative_prompt,
                 width=1280,
@@ -261,7 +261,7 @@ class ArtPipeline:
                 print("  ✗ Generation failed, creating placeholder...")
                 self._create_placeholder(raw_path, (1280, 720), 'background', bg_id)
         else:
-            print("Creating placeholder (A1111 offline)...")
+            print("Creating placeholder (Fooocus offline)...")
             self._create_placeholder(raw_path, (1280, 720), 'background', bg_id)
 
         # Post-process: pixelate only
@@ -318,11 +318,11 @@ class ArtPipeline:
 
         # Generate
         size = item.get('size', [64, 64])
-        if self.a1111_available:
-            print("Generating with A1111...")
+        if self.fooocus_available:
+            print("Generating with Fooocus...")
             negative_prompt = "background, landscape, people, blurry, low quality, jpeg artifacts"
 
-            images = self.a1111.txt2img(
+            images = self.fooocus.txt2img(
                 prompt=prompt,
                 negative_prompt=negative_prompt,
                 width=size[0],
@@ -339,7 +339,7 @@ class ArtPipeline:
                 print("  ✗ Generation failed, creating placeholder...")
                 self._create_placeholder(raw_path, tuple(size), 'item', item_id)
         else:
-            print("Creating placeholder (A1111 offline)...")
+            print("Creating placeholder (Fooocus offline)...")
             self._create_placeholder(raw_path, tuple(size), 'item', item_id)
 
         # Post-process
@@ -396,11 +396,11 @@ class ArtPipeline:
 
         # Generate
         size = creature.get('size', [96, 96])
-        if self.a1111_available:
-            print("Generating with A1111...")
+        if self.fooocus_available:
+            print("Generating with Fooocus...")
             negative_prompt = "background, landscape, people, multiple animals, blurry, low quality, jpeg artifacts"
 
-            images = self.a1111.txt2img(
+            images = self.fooocus.txt2img(
                 prompt=prompt,
                 negative_prompt=negative_prompt,
                 width=size[0],
@@ -417,7 +417,7 @@ class ArtPipeline:
                 print("  ✗ Generation failed, creating placeholder...")
                 self._create_placeholder(raw_path, tuple(size), 'creature', creature_id)
         else:
-            print("Creating placeholder (A1111 offline)...")
+            print("Creating placeholder (Fooocus offline)...")
             self._create_placeholder(raw_path, tuple(size), 'creature', creature_id)
 
         # Post-process
