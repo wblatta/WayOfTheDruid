@@ -2,7 +2,7 @@
 // Author: [your name]
 //
 // CONVENTIONS:
-//   # image: {location}_{state}     — loads public/scenes/{image_id}.webp
+//   # image: clearing_morning        — loads public/scenes/{image_id}.webp
 //   # music: {cue_name}             — triggers ambient audio cue
 //   # strain: geantrai|goltrai|suantrai|blight  — tints UI + affects music
 //

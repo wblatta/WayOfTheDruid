@@ -15,7 +15,7 @@ const STRAIN_COLORS = {
 
 export default function SceneViewer({ imageName, strain }) {
   const bgColor = STRAIN_COLORS[strain] ?? STRAIN_COLORS.default
-  const imageUrl = imageName ? `/scenes/${imageName}.webp` : null
+  const imageUrl = imageName ? `/scenes/${imageName}.jpg` : null
 
   return (
     <div style={{ ...styles.container, background: bgColor }}>

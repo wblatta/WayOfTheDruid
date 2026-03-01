@@ -34,7 +34,10 @@ FAL_MODEL = "fal-ai/flux-lora"
 
 # Book of Kells LoRA — loaded directly from Civitai
 BOOK_OF_KELLS_LORA = {
-    "path": "https://civitai.com/api/download/models/781806",
+    # Civitai URL is blocked by FAL.ai servers — download locally and re-upload
+    # to fal.ai storage if you need the LoRA. Base FLUX produces good results
+    # with the prompt alone; leave path empty to skip.
+    "path": "",
     "scale": 1.0,
 }
 
@@ -100,19 +103,19 @@ def generate_image(image_id: str, scene_desc: str, blight: bool = False) -> byte
 
     print(f"  Prompt: {prompt[:120]}…")
 
-    result = fal_client.run(
-        FAL_MODEL,
-        arguments={
-            "prompt": prompt,
-            "negative_prompt": NEGATIVE_PROMPT,
-            "loras": [BOOK_OF_KELLS_LORA],
-            "image_size": IMAGE_SIZE,
-            "num_inference_steps": 28,
-            "guidance_scale": 3.5,
-            "output_format": "webp",
-            "num_images": 1,
-        },
-    )
+    args = {
+        "prompt": prompt,
+        "negative_prompt": NEGATIVE_PROMPT,
+        "image_size": IMAGE_SIZE,
+        "num_inference_steps": 28,
+        "guidance_scale": 3.5,
+        "output_format": "jpeg",
+        "num_images": 1,
+    }
+    if BOOK_OF_KELLS_LORA.get("path"):
+        args["loras"] = [BOOK_OF_KELLS_LORA]
+
+    result = fal_client.run(FAL_MODEL, arguments=args)
 
     images = result.get("images", [])
     if not images:
@@ -156,7 +159,7 @@ def main():
         if blight_id not in prompts:
             sys.exit(f"ERROR: no prompt for '{blight_id}' in scene_prompts.json")
         scene_desc = prompts[blight_id]
-        out_path = OUTPUT_DIR / f"{blight_id}_blight.webp"
+        out_path = OUTPUT_DIR / f"{blight_id}_blight.jpg"
         if args.dry_run:
             print(f"[dry-run] Would generate blight variant: {out_path}")
             return
@@ -177,7 +180,7 @@ def main():
 
     to_generate = []
     for img_id in all_ids:
-        out_path = OUTPUT_DIR / f"{img_id}.webp"
+        out_path = OUTPUT_DIR / f"{img_id}.jpg"
         if out_path.exists() and not args.force:
             status = "exists"
         elif img_id not in prompts:
@@ -204,7 +207,7 @@ def main():
     errors = []
     for i, img_id in enumerate(to_generate, 1):
         scene_desc = prompts[img_id]
-        out_path = OUTPUT_DIR / f"{img_id}.webp"
+        out_path = OUTPUT_DIR / f"{img_id}.jpg"
         print(f"[{i}/{len(to_generate)}] {img_id}")
         try:
             data = generate_image(img_id, scene_desc)
