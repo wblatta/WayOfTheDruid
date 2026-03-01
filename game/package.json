@@ -1,0 +1,22 @@
+{
+  "name": "sli-an-drui",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npm run ink && vite",
+    "build": "npm run ink && vite build",
+    "preview": "vite preview",
+    "ink": "node scripts/compile_ink.js",
+    "ink:watch": "node scripts/compile_ink.js --watch"
+  },
+  "dependencies": {
+    "inkjs": "^2.3.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.4.1",
+    "vite": "^6.1.0"
+  }
+}

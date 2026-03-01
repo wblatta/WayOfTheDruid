@@ -1,0 +1,33 @@
+{
+  "_comment": "One entry per # image: tag in story/main.ink. Key = image_id. Value = scene description (the prompt template is applied automatically).",
+
+  "clearing_morning": "A sacred Celtic clearing at dawn, ancient oak trees surrounding a central standing stone etched with spiral knotwork, pale morning mist clinging to the grass, a blackbird on a low branch, soft golden light filtering through leaves",
+
+  "standing_stone_close": "Close view of a grey granite standing stone carved with a suantrai spiral glyph, damp moss at its base, cool morning light, knotwork patterns wrapping the surface, a faint luminous quality to the carved groove",
+
+  "forest_listening": "A lone figure standing still among ancient oaks, eyes closed, listening, shafts of pale light between the trees, forest floor covered in moss and fern, ethereal atmosphere",
+
+  "vision_spiral": "A mystical vision of a Celtic clearing in firelight, robed figures standing in a circle around a standing stone, voices rising in harmony, the scene overlaid with the present-day stone in dawn light, past and present bleeding together",
+
+  "forest_crossroads": "Three forest paths diverging at a mossy junction in an ancient Irish oak woodland, each path disappearing into morning mist, a carved wooden post at the centre, atmosphere of threshold and choice",
+
+  "forest_path_mist": "A winding path through an ancient Irish oak forest, roots and moss-covered stones, thin shafts of light breaking the canopy, morning mist between the trees, a sense of being watched from the undergrowth",
+
+  "forest_path_deep": "A fork in a deep forest path, one branch climbing uphill through dense oak canopy, the other marked by a weathered post with a carved harp symbol, ancient gnarled roots, dim green light",
+
+  "creature_aonbheannach": "A unicorn (aonbheannach) standing between two ancient oak trees, coat shimmering silver-white, a single spiralling horn from its brow, amber eyes ancient and patient, knotwork patterns subtly visible in its coat, majestic and otherworldly",
+
+  "creature_aonbheannach_close": "Close portrait of a Celtic unicorn (aonbheannach), spiralling horn detailed with knotwork carving, amber eyes reflecting firelight, silver-white coat with subtle interlace pattern markings, breath visible in cool air, solemn and wise",
+
+  "harp_in_roots": "A small oak branch harp tucked between the gnarled roots of an ancient yew tree, wrapped in oilcloth and cobwebs, its strings still taut, forest floor dappled light, a sense of long waiting and rediscovery",
+
+  "ridge_view": "A panoramic view from a ridge overlooking an Irish valley, river glinting silver to the east, smoke rising from a settlement to the south, ancient oak forest filling the middle distance, patches of grey withered blight visible threading through the landscape",
+
+  "river_bank": "A slow dark river in a Celtic landscape, a grey heron standing motionless at the bank, clear cold water reflecting sky, but along the far bank reeds are grey and brittle with blight, contrast between living and corrupted",
+
+  "settlement_gate": "A low stone wall and hazel-wand gate at the entrance to a small Celtic settlement, three round houses with smoke rising from their crowns visible beyond, a dog sitting quietly, an old woman standing in the gateway watching with sharp eyes",
+
+  "healer_interior": "Interior of a Celtic round house, peat fire burning with sweet-smelling dried herbs, an old healer woman seated across the fire, scrolls and dried herb bundles hanging from the rafters, a small harp on the wall, warm amber firelight",
+
+  "healer_scroll": "Close view of a piece of vellum spread across an old healer's knees, covered in tiny Insular script and musical notation for three strains of Celtic music, firelight illuminating the delicate calligraphy, the healer's aged hands holding the edges"
+}
