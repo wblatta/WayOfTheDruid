@@ -5,6 +5,7 @@
 import { Story } from 'inkjs'
 
 const SAVE_KEY = 'sli_an_drui_save'
+const SAVE_VERSION = 2   // bump when story structure changes to invalidate old saves
 
 let _story = null
 
@@ -13,7 +14,8 @@ let _story = null
  * @param {object} inkJson — compiled story JSON (imported via Vite)
  */
 export function initStory(inkJson) {
-  _story = new Story(inkJson)
+  // JSON.stringify ensures inkjs gets a fresh object — it mutates the input
+  _story = new Story(JSON.stringify(inkJson))
 
   // Bind external functions the Ink story can call
   _story.BindExternalFunction('debug_log', (msg) => {
@@ -68,19 +70,26 @@ export function makeChoice(index) {
 
 export function saveGame() {
   if (!_story) return
-  const state = _story.state.ToJson()
-  localStorage.setItem(SAVE_KEY, state)
+  const payload = JSON.stringify({ v: SAVE_VERSION, state: _story.state.ToJson() })
+  localStorage.setItem(SAVE_KEY, payload)
 }
 
 export function loadGame() {
   if (!_story) return false
-  const saved = localStorage.getItem(SAVE_KEY)
-  if (!saved) return false
+  const raw = localStorage.getItem(SAVE_KEY)
+  if (!raw) return false
   try {
-    _story.state.LoadJson(saved)
+    const payload = JSON.parse(raw)
+    if (payload.v !== SAVE_VERSION) {
+      console.warn('[story] Save version mismatch — discarding old save')
+      localStorage.removeItem(SAVE_KEY)
+      return false
+    }
+    _story.state.LoadJson(payload.state)
     return true
   } catch (e) {
-    console.error('Failed to load save:', e)
+    console.error('[story] Failed to load save — discarding:', e)
+    localStorage.removeItem(SAVE_KEY)
     return false
   }
 }

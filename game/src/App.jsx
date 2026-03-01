@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback, useRef } from 'react'
 import {
   initStory,
   continueStory,
@@ -29,7 +29,13 @@ export default function App() {
     if (DEBUG) setInkVars(getAllVariables())
   }, [])
 
+  // Guard against React StrictMode's double-invocation of effects
+  const storyInitialized = useRef(false)
+
   useEffect(() => {
+    if (storyInitialized.current) return
+    storyInitialized.current = true
+
     initStory(storyJson)
 
     // Try to resume a saved game; otherwise start fresh
@@ -40,9 +46,13 @@ export default function App() {
   }, [])
 
   function handleChoice(index) {
-    const result = makeChoice(index)
-    saveGame()
-    refreshScene(result)
+    try {
+      const result = makeChoice(index)
+      saveGame()
+      refreshScene(result)
+    } catch (e) {
+      console.error('[handleChoice] Story error:', e)
+    }
   }
 
   if (!scene) {

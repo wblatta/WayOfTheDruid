@@ -41,14 +41,18 @@ BOOK_OF_KELLS_LORA = {
     "scale": 1.0,
 }
 
+# Fixed seed for cross-scene visual consistency
+SEED = 42
+
 # Prompt template applied to every scene
+# NOTE: no border language — the knotwork border is applied separately via apply_border.py
 PROMPT_PREFIX = (
     "{scene_description}, illuminated manuscript style, Book of Kells, "
-    "Celtic knotwork border, interlace patterns, egg tempera, "
-    "lapis blue gold vermillion, vellum parchment texture, "
-    "early medieval Insular art, 9th-century Irish manuscript, "
-    "hand-painted, not photorealistic, meticulous medieval craftsmanship, "
-    "jewel tones, gold leaf accents, dense ornament"
+    "egg tempera painting, lapis blue gold vermillion jewel tones, "
+    "vellum parchment background texture, early medieval Insular art, "
+    "9th-century Irish manuscript illustration, hand-painted, "
+    "not photorealistic, flat stylised figures, rich color, gold leaf accents, "
+    "no border no frame no decorative border"
 )
 
 BLIGHT_SUFFIX = (
@@ -58,7 +62,8 @@ BLIGHT_SUFFIX = (
 
 NEGATIVE_PROMPT = (
     "photorealistic, 3d render, modern, photograph, digital art, "
-    "cartoon, anime, watermark, text, blurry, low quality"
+    "cartoon, anime, watermark, text, blurry, low quality, "
+    "border, frame, decorative border, knotwork border, ornamental frame"
 )
 
 IMAGE_SIZE = {"width": 1024, "height": 576}   # ~16:9 at reasonable cost
@@ -107,8 +112,9 @@ def generate_image(image_id: str, scene_desc: str, blight: bool = False) -> byte
         "prompt": prompt,
         "negative_prompt": NEGATIVE_PROMPT,
         "image_size": IMAGE_SIZE,
-        "num_inference_steps": 28,
-        "guidance_scale": 3.5,
+        "num_inference_steps": 35,
+        "guidance_scale": 4.0,
+        "seed": SEED,
         "output_format": "jpeg",
         "num_images": 1,
     }

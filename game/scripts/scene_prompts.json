@@ -29,5 +29,37 @@
 
   "healer_interior": "Interior of a Celtic round house, peat fire burning with sweet-smelling dried herbs, an old healer woman seated across the fire, scrolls and dried herb bundles hanging from the rafters, a small harp on the wall, warm amber firelight",
 
-  "healer_scroll": "Close view of a piece of vellum spread across an old healer's knees, covered in tiny Insular script and musical notation for three strains of Celtic music, firelight illuminating the delicate calligraphy, the healer's aged hands holding the edges"
+  "healer_scroll": "Close view of a piece of vellum spread across an old healer's knees, covered in tiny Insular script and musical notation for three strains of Celtic music, firelight illuminating the delicate calligraphy, the healer's aged hands holding the edges",
+
+  "forest_clearing_well": "A dry stone well in a forest clearing, the oak leaves at the canopy edge curling grey with blight, pale grey grass, the well rope frayed where the bucket used to hang, blight-grey encroaching at the edges of the scene, cold and still morning atmosphere",
+
+  "forest_spirit": "A translucent flickering fairy spirit of the Si pressed against a standing stone in an Irish forest, form shifting like a candle in wind, spring-water green-grey eyes, translucent hands on the granite, otherworldly and fragile, liminal atmosphere between worlds",
+
+  "solas_cap": "A glowing Solas Cap mushroom growing among birch roots in forest undergrowth, soft green-gold bioluminescent light pulsing gently from its wide cap, dead autumn leaves parted to reveal it, warmth and life in a grey-blight landscape, magical dowsing quality",
+
+  "cairn_door": "An ancient Irish passage tomb cairn at a forest edge, low grey stone mound, entrance sealed by a great flat slab covered in dark blight-extinguished Geantrai Goltrai and Suantrai spiral glyphs, surrounding grass completely grey with blight, cold and ominous atmosphere",
+
+  "cairn_passage": "Interior of a narrow ancient stone passage tomb, rough granite walls close on either side, a pale green bioluminescent glow from a Solas Cap mushroom casting gentle light forward into darkness, the passage curving away, atmosphere of threshold between worlds",
+
+  "blighted_grove": "A silver birch grove in the Irish Otherworld, half the trees turned to grey stone by the blight, the remaining living trees silver-white and leaning away, a white stag with one stone antler, a fox turning in circles where its shadow should be, moths with silent wings drifting between trunks, vivid confused and melancholy atmosphere",
+
+  "luthier_workshop": "A ruined luthier's workshop in the Irish Otherworld borderlands, stone walls half-collapsed, thatch rotted away, scattered damaged instruments visible among the debris — a harp with three strings intact, a cracked frame drum, bone pipes — an oak workbench covered in shavings and tools, cobwebs, atmosphere of devoted work interrupted",
+
+  "teaching_stone": "A low flat teaching stone set into the floor of an ancient workshop, its surface carved densely with mouth-music canntaireachd syllables, a faint warm glow emanating from the carved letters as they respond to proximity, ancient knowledge made tactile and alive",
+
+  "river_of_memory": "An underground river in the Irish Otherworld glowing from within with silver-blue light, the water carrying visible fragments of memory and music as threads of luminescence, voices of dead druids visible as brief flares of light on the surface, the bank close and intimate, the far bank twenty feet away across a mysteriously still crossing",
+
+  "cnoc_na_si": "The Hill of the Faeries viewed from below, the great Bile sacred tree visible at the summit impossibly tall against a sky that is neither day nor night, the entire tree grey and still with bark deeply cracked, no birds nesting, no moss growing, dozens of translucent flickering Si spirits gathered in a circle at its base, atmosphere of long patient waiting and immense sorrow",
+
+  "bile_tree_close": "Close view of the great Bile sacred tree trunk, bark cracked in deep wound-like lines, grey and still, at the base a shimmering Ciun distortion visible — like heat shimmer but cold, like looking through imperfect glass — where it touches bark the grey deepens, the three great roots curving outward, atmosphere of a world holding its breath",
+
+  "bile_root_goltrai": "The first great root of the Bile sacred tree, ancient and gnarled, color returning to its bark as grey gives way to living dark brown, a crack along the root's length sealing itself, Si spirits weeping in the background with eyes closed, an atmosphere of grief acknowledged and released, warm dawn-approaching light beginning to touch the root",
+
+  "bile_root_suantrai": "The second great root of the Bile sacred tree, blue-grey bark softening, the Ciun distortion nearby contracting and warming, the air around the root visibly warmer, sap returning to movement in the bark grain, an atmosphere of peace descending, the Ciun becoming smaller and less threatening",
+
+  "bile_root_geantrai": "The third great root of the Bile sacred tree splitting open like a seed germinating, brilliant green-gold light pouring out from within the crack, new growth visible inside the opening, the grey bark above retreating as living color returns, gold-green Otherworld light washing outward, the beginning of restoration",
+
+  "restoration": "The great Bile sacred tree in full bloom at Cnoc na Sí, bare branches suddenly full of gold and green and silver leaves all at once, birds appearing — wrens blackbirds starlings and a white-tailed eagle circling overhead, Si spirits solidified and laughing at the hilltop edge, color washing outward across the landscape like dawn light, a small quiet Ciun distortion resting peacefully at the base of the trunk, scene of immense joyful release",
+
+  "forest_restored": "The forest clearing fully healed and alive, oak leaves deep vibrant green, the stone well overflowing with clear water running down mossy stone into bright grass, the standing stone glowing warmly with a living Geantrai glyph, morning light golden and full, a wren visible singing in the canopy, the clearing transformed from grey silence to green abundance"
 }
