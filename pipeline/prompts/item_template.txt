@@ -1,1 +1,0 @@
-{description}, item sprite, game asset, {base_style}, centered on canvas, simple composition, clean icon, transparent background, no environment

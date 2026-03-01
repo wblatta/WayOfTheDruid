@@ -4,94 +4,98 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-**Sli an Drui** — a 2D Godot 4.x adventure game with music-puzzle mechanics, Irish/Celtic themed. Written in GDScript.
+**Slí an Draoí** — a browser-based interactive fiction game with Celtic/Irish theme.
+Built with React + Vite, powered by an Ink story runtime (inkjs), with scene images generated via FAL.ai FLUX.
 
-## Running the Game
+The active branch is **`web-story`**. The Godot prototype lives on `main` and is not being developed.
+
+## Running the App
 
 ```bash
-godot --path .          # Run the game
-godot --editor          # Open in editor
-godot --headless -s addons/gut/gut_cmdln.gd  # Run tests
+cd game
+npm install          # first time only
+npm run dev          # compile ink + start Vite dev server → localhost:5173
 ```
 
 ## Architecture
 
-### Resolution & Rendering
-- **320x180 native** resolution, integer-scaled via project.godot viewport settings (4x=1280x720)
-- Stretch mode: `viewport`, aspect: `keep`, scale: `integer`, filter: `nearest`
-- Sprites: 32x32 tiles, 32x48 or 32x64 characters
-- Render order via scene tree + CanvasLayer nodes (Background layer=-2, GameWorld layer=0, Particles layer=1, UILayer layer=10)
-
-### Engine & Addons
-- **Godot 4.3+** with GL Compatibility renderer
-- **GUT**: Godot Unit Testing framework (`addons/gut/`)
-- **inkgd**: Ink narrative runtime, pure GDScript (`addons/inkgd/`)
-
-### Core Patterns
-- **OOP via GDScript** `class_name` + `extends` for all game objects
-- **Event-driven communication** via global `EventBus` autoload with typed Godot signals — systems communicate through signals, never direct coupling
-- **Data-driven content**: rooms, puzzles, dialogues, instruments defined as Godot Resource (`.tres`) files under `data/`, not hardcoded
-- **Named-key asset loading**: all assets go through `AssetManager` autoload — no raw `load()` elsewhere
-- **8 Autoload singletons**: Constants, EventBus, AssetManager, SceneManager, SaveManager, InputManager, AudioManager, GameManager
-
-### Naming Conventions
-- `snake_case.gd` and `snake_case.tscn` for files
-- `PascalCase` for classes (via `class_name`)
-- `snake_case` for methods and variables
-- `snake_case` for signals with domain prefix (`music_note_input`, not `music:note_input`)
-- `UPPER_SNAKE_CASE` for constants and enums
-
-### Three-Layer Music Pipeline (Core Mechanic)
-
-The music system is the game's central mechanic, split across three layers:
-
-| Layer | Location | Responsibility |
-|-------|----------|----------------|
-| **Gameplay** | `src/systems/` | Phrase composition, strain classification, puzzle validation |
-| **Audio** | `src/audio/` | Note playback, procedural tone generation, phrase sequencing |
-| **UI** | `src/ui/music_interface/` | Visual note input, phrase display, instrument selection |
-
-Communication is strictly event-driven via EventBus signals:
-- `music_note_input` — UI → Audio (play note) + Gameplay (track phrase)
-- `music_phrase_updated` — Gameplay → UI (update display)
-- `music_play_requested` — UI → Gameplay (validate) + Audio (play sequence)
-- `music_correct_solution` / `music_wrong_solution` — Gameplay → Environment Response → Audio + Graphics
-- `blight_state_changed` — Blight System → Audio (crossfade layers) + Graphics (shader)
-
-### Key Directories
-- `autoloads/` — 8 global singletons (Constants, EventBus, AssetManager, SceneManager, SaveManager, InputManager, AudioManager, GameManager)
-- `src/core/` — Palette, shared utilities
-- `src/states/` — Scene flow: boot → start_menu → gameplay → pause_menu (each has .tscn + .gd)
-- `src/views/` — Three game views + ViewManager: Map (top-down), Side (2D exploration), POV (close-up)
-- `src/systems/` — 10 pure game logic systems (no rendering or audio): music, puzzle, blight, inventory, dialogue, etc.
-- `src/entities/` — 6 entity types (each has .tscn + .gd): Brigid, NPC, Creature, Hotspot, SoundSource, Item
-- `src/ui/` — UI components: widgets (BaseWidget + 6 types), HUD, DialogueBox, ContextMenu, MusicInterface (5 sub-components), 5 screens
-- `src/audio/` — 7 audio subsystems: LayerManager, StrainAudio, InstrumentAudio, NoteGenerator (fully implemented), PhrasePlayer, AmbientSystem, MusicScore
-- `src/graphics/` — 7 graphics subsystems: ParallaxManager, CameraController, TransitionEffects, ShaderManager, MapRenderer, BlightVisualizer, ParticleManager
-- `data/` — Resource definitions (.gd resource classes + .tres instances): instruments, phrases/strain rules, rooms, puzzles, dialogues
-- `assets/` — Sprites, backgrounds, maps, audio files, shaders (.gdshader)
-- `tests/` — GUT unit + integration tests
-
-### Audio Bus Layout
 ```
-Master → Ambient, Instruments, SFX, Score, UI
+game/
+├── src/
+│   ├── App.jsx                  # root component; inkjs Story is single source of truth
+│   ├── engine/story.js          # inkjs wrapper: load, advance, save/load to localStorage
+│   ├── components/
+│   │   ├── SceneViewer.jsx      # full-screen scene image + vignette
+│   │   ├── NarrativeText.jsx    # Ink passage text renderer (*italic*, **bold**)
+│   │   ├── ChoicePanel.jsx      # Ink choices → buttons
+│   │   ├── StatusBar.jsx        # strain indicator + blight meter (reads Ink vars)
+│   │   └── MusicInterface.jsx   # Phase 4 placeholder
+│   └── audio/
+│       └── note_generator.js    # Web Audio API procedural music (NoteGenerator port)
+├── story/
+│   └── main.ink                 # hand-authored story (user writes this)
+├── public/
+│   └── scenes/                  # FAL.ai-generated JPG scene images
+├── scripts/
+│   ├── compile_ink.js           # compiles main.ink → main.ink.json (runs on npm run dev)
+│   ├── generate_scenes.py       # parses # image: tags, calls FAL.ai, saves JPGs
+│   ├── scene_prompts.json       # one prompt per image_id
+│   ├── apply_border.py          # screen-blends knotwork border onto all scene JPGs
+│   └── make_placeholders.py     # solid-colour placeholder JPGs (no API needed)
+└── docs/
+    └── ink_conventions.md       # Ink authoring guide (tags, variables, conventions)
 ```
-Defined in `default_bus_layout.tres`. Bus names accessible via `Constants.BUS_*`.
 
-### Color Palette / Strains
-Four tonal families map to gameplay states:
+## Story Format (Ink)
+
+The story is authored in **Ink** (by inkle). `inkjs` is the JavaScript runtime.
+
+### Tags used by the renderer
+```ink
+# image: clearing_morning      → loads public/scenes/clearing_morning.jpg
+# music: ambient_forest        → shown in MusicInterface label (Phase 4)
+# strain: geantrai             → tints StatusBar + SceneViewer fallback colour
+```
+
+### Core Ink variables
+| Variable | Type | Purpose |
+|----------|------|---------|
+| `strain` | string | `"geantrai"`, `"goltrai"`, `"suantrai"`, `"blight"`, `"none"` |
+| `blight_level` | int | 0–100, drives blight meter |
+| `has_flute` | bool | carries instrument |
+| `knows_geantrai` / `knows_goltrai` / `knows_suantrai` | bool | learned strains |
+| `met_forest_spirit` | bool | encounter flag |
+| `node_1_healed` / `node_2_healed` / `node_3_healed` | bool | Act II progress |
+
+See `game/docs/ink_conventions.md` for full reference.
+
+## Image Pipeline
+
+```bash
+export FAL_KEY=your-key-here
+cd game
+python scripts/generate_scenes.py          # generate all missing scenes
+python scripts/generate_scenes.py --only clearing_morning  # single scene
+python scripts/generate_scenes.py --force  # regenerate even if file exists
+python scripts/apply_border.py             # apply knotwork border overlay
+```
+
+Images are saved to `public/scenes/{image_id}.jpg`. The `apply_border.py` script screen-blends `_border_frame.png` onto every JPG in the folder.
+
+## Save / Load
+
+Game state is persisted to `localStorage` key `sli_an_drui_save` as a versioned JSON envelope `{ v: 2, state: "..." }`. Bump the `SAVE_VERSION` constant in `src/engine/story.js` whenever the story structure changes significantly, to auto-discard incompatible saves.
+
+## Colour Palette / Strains
+
+Four tonal families drive UI colour and music:
 - **Geantrai** (Joy): warm gold, green — healthy/restored
 - **Goltrai** (Sorrow): silver-blue, slate — grief/loss
 - **Suantrai** (Sleep): violet, indigo — rest/threshold
-- **Blight** (Silence): monochromatic gray — corruption
+- **Blight** (Silence): monochromatic grey — corruption
 
-Colors referenced by semantic name via `src/core/palette.gd` (`Palette.get_strain_color(strain, variant)`).
+## Known Gotchas
 
-### Asset Manifest
-See [ASSETS.md](ASSETS.md) for a complete list of all art and sound assets, their status, and specifications.
-
-### Audio Standards
-- Format: OGG Vorbis, 44.1kHz
-- Stereo for ambient loops, mono for instruments/SFX
-- Instrument samples: `assets/audio/instruments/{instrument_id}/{note}.ogg`
-- `NoteGenerator` (`src/audio/note_generator.gd`) provides procedural fallback when samples are missing
+- **Ink `*` at start of line** = once-only choice (not markdown italic). Use `<em>text</em>` for standalone italic lines, or embed `*italic*` inline within other sentence text.
+- **inkjs mutates its input JSON** — always pass `JSON.stringify(inkJson)` to `new Story()`.
+- **React StrictMode** calls `useEffect` twice in development. The `useRef` guard in `App.jsx` prevents double-initialisation of the story singleton.

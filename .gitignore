@@ -1,18 +1,4 @@
-# Godot 4+ specific ignores
-.godot/
-
-# Godot-specific ignores
-*.translation
-
-# Imported textures, etc
-.import/
-
-# Mono-specific ignores
-.mono/
-data_*/
-mono_crash.*.json
-
-# OS-generated files
+# OS
 .DS_Store
 Thumbs.db
 
@@ -24,4 +10,12 @@ Thumbs.db
 
 # Claude Code
 .claude/
+
+# Web app
+game/node_modules/
+game/dist/
+game/.env
+
+# Image pipeline — generated output and API reference images
+game/public/scenes/_border_frame.png
 pipeline/reference_images/

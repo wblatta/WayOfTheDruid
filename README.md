@@ -1,74 +1,63 @@
-# Sli an Drui — Way of the Druid
+# Slí an Draoí — Way of the Druid
 
-A 2D adventure game with music-puzzle mechanics, set in a mythical Irish/Celtic world. Built with Godot 4.x and GDScript.
+A browser-based interactive fiction game set in mythical Ireland. Celtic/Irish theme, illuminated manuscript art style (Book of Kells), branching narrative with a music-puzzle mechanic.
 
 ## Prerequisites
 
-- [Godot 4.3+](https://godotengine.org/download/) (standard or .NET edition)
+- [Node.js 18+](https://nodejs.org)
+- Python 3.9+ with `pillow` and `requests` (for image pipeline only)
 
 ## Running
 
-1. Open the project in Godot Editor: `godot --editor`
-2. Press F5 to run, or use the command line:
-   ```bash
-   godot --path .
-   ```
-
-## Running Tests
-
-Tests use the GUT (Godot Unit Testing) framework:
-
 ```bash
-godot --headless -s addons/gut/gut_cmdln.gd
+cd game
+npm install
+npm run dev       # → http://localhost:5173
 ```
 
-Or run via the GUT panel in the Godot editor.
-
-## Controls
-
-| Key | Action |
-|-----|--------|
-| WASD / Arrows | Move |
-| E / Enter | Interact |
-| Escape | Pause |
-| F11 | Toggle fullscreen |
-| Space | Jump |
-| T | Play test note (debug) |
-| I | Inventory |
-| J | Journal |
-
-## Architecture
-
-- **320x180 native resolution**, integer-scaled (4x → 1280x720)
-- **Autoload singletons**: Constants, EventBus, AssetManager, SceneManager, SaveManager, InputManager, AudioManager, GameManager
-- **Event-driven**: Systems communicate via typed signals on the global EventBus
-- **Data-driven**: Content defined as Godot Resource (.tres) files
-- **Three Views**: Map (top-down), Side (2D platformer), POV (close-up interaction)
-- **Music Pipeline**: UI → Gameplay (phrase/strain) → Audio (playback) — all via EventBus signals
+Vite compiles `story/main.ink` automatically on start. Edit the `.ink` file and the browser hot-reloads.
 
 ## Project Structure
 
 ```
-autoloads/          # 8 global singletons
-src/core/           # Palette, shared utilities
-src/states/         # Scene flow: Boot → Menu → Gameplay → Pause
-src/systems/        # 10 pure game logic systems
-src/entities/       # 6 entity types (Brigid, NPC, Creature, etc.)
-src/views/          # 3 game views + ViewManager
-src/ui/             # Widgets, HUD, music interface, screens
-src/audio/          # Audio subsystems (NoteGenerator fully implemented)
-src/graphics/       # Graphics subsystems (camera, shaders, particles)
-data/               # Resource definitions (instruments, phrases, rooms)
-assets/             # Sprites, audio, maps, shaders
-tests/              # GUT unit + integration tests
+game/
+├── src/              # React app (App.jsx, components/, engine/, audio/)
+├── story/
+│   └── main.ink      # hand-authored Ink story
+├── public/
+│   └── scenes/       # scene images (JPG, generated via FAL.ai)
+├── scripts/          # image generation + ink compilation tools
+└── docs/
+    └── ink_conventions.md
 ```
 
-## Assets
+## Image Generation
 
-See [ASSETS.md](ASSETS.md) for a full manifest of all art and sound assets needed, their current status (placeholder, procedural, or missing), and target specifications.
+Scene images are pre-generated via FAL.ai FLUX (Book of Kells LoRA style):
 
-## Current Status: Phase 1 (Foundation)
+```bash
+export FAL_KEY=your-key-here
+cd game
+python scripts/generate_scenes.py   # generate all scenes defined in scene_prompts.json
+python scripts/apply_border.py      # apply knotwork border overlay to all images
+```
 
-**Fully implemented:** All autoloads, palette, scene flow, NoteGenerator (procedural tones), audio bus layout, test infrastructure.
+For development without an API key:
+```bash
+python scripts/make_placeholders.py   # creates solid-colour placeholder JPGs
+```
 
-**Stubbed:** Game systems, audio/graphics subsystems, entities, UI, views, data resources.
+## Story Authoring
+
+The story is written in [Ink](https://www.inklestudios.com/ink/) and compiled to JSON by `inkjs`. See `game/docs/ink_conventions.md` for tag conventions, variable names, and Ink gotchas specific to this project.
+
+## Strains
+
+Four tonal families drive the game's narrative and UI colour:
+
+| Strain | Meaning | Colour |
+|--------|---------|--------|
+| Geantrai | Joy | warm gold |
+| Goltrai | Sorrow | silver-blue |
+| Suantrai | Sleep/Peace | violet |
+| Blight | Silence/Corruption | grey |
