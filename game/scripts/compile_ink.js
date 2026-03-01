@@ -23,7 +23,7 @@ async function compile() {
   // inkjs v2 ships a Compiler class
   let Compiler
   try {
-    ;({ Compiler } = await import('inkjs/compiler'))
+    ;({ Compiler } = await import('inkjs/compiler/Compiler'))
   } catch {
     console.error(
       '[ink] inkjs compiler not found. Run: npm install  (in game/)',

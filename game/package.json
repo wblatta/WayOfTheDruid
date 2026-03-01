@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "npm run ink && vite",
+    "dev:watch": "node scripts/compile_ink.js --watch & vite",
     "build": "npm run ink && vite build",
     "preview": "vite preview",
     "ink": "node scripts/compile_ink.js",

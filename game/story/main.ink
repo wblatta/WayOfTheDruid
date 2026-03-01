@@ -17,6 +17,8 @@ VAR blight_level = 0
 VAR has_instrument = false
 VAR met_aonbheannach = false
 
+-> start
+
 === start ===
 # image: clearing_morning
 # music: ambient_forest
@@ -138,7 +140,10 @@ The aonbheannach's ears swivel forward. It takes one step toward you, then anoth
 
 *The land remembers.*
 
-~ blight_level = max(0, blight_level - 20)
+~ blight_level = blight_level - 20
+{ blight_level < 0:
+    ~ blight_level = 0
+}
 
 + [Continue north] -> ridge_arrival
 
@@ -264,7 +269,7 @@ She taps the notation. "The cure is this: all three strains played at the source
 "Will you help?"
 
 + ["I will."] -> quest_accepted
-+ ["I need time to think."] -> clearing_morning
++ ["I need time to think."] -> start
 
 === quest_accepted ===
 # image: healer_interior
@@ -278,7 +283,10 @@ She stands and presses something else into your palm: a carved bone pick, smooth
 
 "Find the geantráí player in the eastern woods — if the aonbheannach has not already found you. The suantráí singer is at the standing stone at midnight. You have until next first light."
 
-~ blight_level = min(100, blight_level + 5)
+~ blight_level = blight_level + 5
+{ blight_level > 100:
+    ~ blight_level = 100
+}
 
 + [Begin the search] -> crossroads
 
